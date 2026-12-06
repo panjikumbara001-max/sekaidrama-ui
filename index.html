@@ -109,8 +109,102 @@
             color: var(--text-primary);
         }
 
+        /* Hero Banner Utama */
+        .hero-banner {
+            position: relative;
+            margin: 20px 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-card);
+            aspect-ratio: 16 / 7;
+            max-height: 340px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner {
+                aspect-ratio: 16 / 9;
+                max-height: 220px;
+                margin: 14px 16px;
+            }
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.65);
+            transition: transform 0.3s;
+        }
+
+        .hero-banner:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13,12,17,0.95) 10%, rgba(13,12,17,0.4) 60%, transparent 100%);
+        }
+
+        .hero-content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 15px;
+                margin-bottom: 6px;
+            }
+        }
+
+        .hero-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+        }
+
         .filter-bar {
-            padding: 16px 24px 8px;
+            padding: 10px 24px 8px;
             display: flex;
             gap: 10px;
             overflow-x: auto;
@@ -148,7 +242,7 @@
 
         .drama-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 16px;
         }
 
@@ -178,18 +272,6 @@
             object-fit: cover;
         }
 
-        .source-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(13, 12, 17, 0.8);
-            font-size: 10px;
-            font-weight: 700;
-            padding: 3px 7px;
-            border-radius: 5px;
-            color: #e9d5ff;
-        }
-
         .eps-badge {
             position: absolute;
             bottom: 8px;
@@ -215,7 +297,25 @@
             overflow: hidden;
         }
 
-        /* Panel Admin Tersembunyi (Modal/Section) */
+        /* Tempat Iklan Banner */
+        .ad-banner-container {
+            margin: 24px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .ad-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Panel Admin */
         .admin-panel {
             display: none;
             max-width: 600px;
@@ -261,6 +361,11 @@
             font-weight: 700;
             width: 100%;
             cursor: pointer;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: wait;
         }
 
         .admin-item-row {
@@ -331,9 +436,11 @@
             position: relative;
         }
 
-        .video-container video {
+        .video-container video,
+        .video-container iframe {
             width: 100%;
             height: 100%;
+            border: none;
             object-fit: contain;
         }
 
@@ -343,6 +450,8 @@
             font-size: 13px;
             font-weight: 600;
             display: none;
+            text-align: center;
+            padding: 0 16px;
         }
 
         .player-sidebar {
@@ -408,42 +517,40 @@
                 <span>🔍</span>
                 <input type="text" id="searchInput" placeholder="Cari drama..." oninput="renderSections()">
             </div>
-            <button class="btn-admin-toggle" onclick="toggleAdminPanel()">⚙️ Admin</button>
+            <button class="btn-admin-toggle" onclick="requestAdminAccess()">⚙️ Admin</button>
         </div>
     </header>
 
-    <!-- PANEL ADMIN (Bisa Dibuka/Tutup Lewat Tombol Admin di atas) -->
+    <!-- HERO BANNER UTAMA (Otomatis Menampilkan Drama Unggulan) -->
+    <div id="heroBannerContainer"></div>
+
+    <!-- PANEL ADMIN -->
     <div class="admin-panel" id="adminPanel">
         <h3 style="font-size: 16px; margin-bottom: 12px;">⚙️ Tambah Drama Baru</h3>
         <form id="dramaForm" onsubmit="saveDrama(event)">
+            <div class="form-group" style="display:none;">
+                <select id="adminSource"><option value="SekaiOriginal" selected>SekaiOriginal</option></select>
+            </div>
             <div class="form-group">
                 <label>Judul Drama</label>
                 <input type="text" id="adminTitle" required placeholder="Contoh: Pewaris Tersembunyi">
             </div>
             <div class="form-group">
-                <label>Platform Sumber</label>
-                <select id="adminSource">
-                    <option value="DramaBox">DramaBox</option>
-                    <option value="ReelShort">ReelShort</option>
-                    <option value="NetShort">NetShort</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Kategori</label>
+                <label>Kategori Halaman</label>
                 <select id="adminCategory">
                     <option value="latest">Terbaru</option>
                     <option value="viral">Drama Viral</option>
                 </select>
             </div>
             <div class="form-group">
-                <label>URL Poster Gambar</label>
-                <input type="url" id="adminPoster" required placeholder="https://images.unsplash.com/...">
+                <label>URL Poster Gambar <span style="color: #a855f7;">(Opsional — Kosongkan untuk otomatis ambil dari Episode 1)</span></label>
+                <input type="url" id="adminPoster" placeholder="Biarkan kosong agar otomatis generate dari video...">
             </div>
             <div class="form-group">
-                <label>Link Episode TikTok (Enter ke bawah tiap episode)</label>
-                <textarea id="adminEpisodes" rows="3" required placeholder="https://vt.tiktok.com/...&#10;https://vt.tiktok.com/..."></textarea>
+                <label>Link Episode (TikTok / YouTube / Link MP4 — Enter tiap episode)</label>
+                <textarea id="adminEpisodes" rows="3" required placeholder="https://vt.tiktok.com/...&#10;https://youtu.be/...&#10;https://domain.com/video.mp4"></textarea>
             </div>
-            <button type="submit" class="btn-submit">Simpan & Terbitkan</button>
+            <button type="submit" id="btnSubmitDrama" class="btn-submit">Simpan & Terbitkan</button>
         </form>
 
         <h4 style="font-size: 14px; margin: 16px 0 8px;">Daftar Drama Tersimpan:</h4>
@@ -451,16 +558,20 @@
     </div>
 
     <div class="filter-bar">
-        <button class="pill active" onclick="setFilter('ALL', this)">Semua</button>
-        <button class="pill" onclick="setFilter('DramaBox', this)">DramaBox</button>
-        <button class="pill" onclick="setFilter('ReelShort', this)">ReelShort</button>
-        <button class="pill" onclick="setFilter('NetShort', this)">NetShort</button>
+        <button class="pill active" onclick="setFilter('ALL', this)">Semua Kategori</button>
+        <button class="pill" onclick="setFilter('latest', this)">Terbaru</button>
+        <button class="pill" onclick="setFilter('viral', this)">Drama Viral</button>
     </div>
 
     <section class="section">
         <h2 class="section-title">Terbaru</h2>
         <div class="drama-grid" id="latestGrid"></div>
     </section>
+
+    <!-- Tempat Sisip Banner Iklan Web -->
+    <div class="ad-banner-container">
+        <span class="ad-label">SPONSORED ADVERTISEMENT</span>
+    </div>
 
     <section class="section">
         <h2 class="section-title">Drama Viral</h2>
@@ -470,15 +581,15 @@
     <!-- Modal Pemutar Video -->
     <div class="modal-overlay" id="playerModal">
         <div class="player-modal">
-            <div class="video-container">
+            <div class="video-container" id="videoContainer">
                 <span class="loading-text" id="loadingText">Memuat aliran video...</span>
                 <video id="videoPlayer" controls playsinline></video>
+                <iframe id="iframePlayer" style="display:none;" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
             </div>
             <div class="player-sidebar">
                 <div>
                     <div class="modal-header">
                         <div>
-                            <span class="source-badge" id="modalSource" style="position:static; display:inline-block; margin-bottom:6px;">DramaBox</span>
                             <h3 id="modalTitle" style="font-size: 18px; margin-top: 2px;">Judul Drama</h3>
                         </div>
                         <button class="close-btn" onclick="closePlayer()">✕</button>
@@ -494,14 +605,16 @@
     </div>
 
     <script>
+        const ADMIN_PASSWORD = "admin123";
+        const fallbackPoster = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80";
+
         const defaultDramas = [
             {
                 id: 1,
                 title: "Jatuh Cinta Lagi pada Bad Boy Inggris?",
-                source: "DramaBox",
                 category: "latest",
                 totalEps: 2,
-                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+                poster: fallbackPoster,
                 episodes: [
                     "https://vt.tiktok.com/ZSs7h6KjY/",
                     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
@@ -517,25 +630,124 @@
         let currentFilter = 'ALL';
         const memoryCache = {};
 
-        function toggleAdminPanel() {
+        function requestAdminAccess() {
             const panel = document.getElementById('adminPanel');
-            panel.classList.toggle('open');
-            renderAdminList();
+            if (panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                return;
+            }
+
+            const inputPass = prompt("Masukkan Password Admin:");
+            if (inputPass === ADMIN_PASSWORD) {
+                panel.classList.add('open');
+                renderAdminList();
+            } else if (inputPass !== null) {
+                alert("Password salah, bro!");
+            }
         }
 
-        function setFilter(platform, btnElement) {
-            currentFilter = platform;
+        function setFilter(categoryType, btnElement) {
+            currentFilter = categoryType;
             document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
             btnElement.classList.add('active');
             renderSections();
+        }
+
+        function extractYouTubeId(url) {
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        }
+
+        function captureMp4Frame(videoUrl) {
+            return new Promise((resolve) => {
+                const video = document.createElement('video');
+                video.crossOrigin = 'anonymous';
+                video.src = videoUrl;
+                video.muted = true;
+                video.playsInline = true;
+
+                const timeout = setTimeout(() => resolve(null), 6000);
+
+                video.addEventListener('loadeddata', () => {
+                    video.currentTime = Math.min(2, video.duration / 2 || 1);
+                });
+
+                video.addEventListener('seeked', () => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = video.videoWidth || 360;
+                        canvas.height = video.videoHeight || 640;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                        clearTimeout(timeout);
+                        resolve(canvas.toDataURL('image/jpeg', 0.75));
+                    } catch (e) {
+                        clearTimeout(timeout);
+                        resolve(null);
+                    }
+                });
+
+                video.addEventListener('error', () => {
+                    clearTimeout(timeout);
+                    resolve(null);
+                });
+            });
+        }
+
+        async function autoGeneratePoster(firstEpUrl) {
+            const ytId = extractYouTubeId(firstEpUrl);
+            if (ytId) {
+                return `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+            }
+
+            if (firstEpUrl.includes('tiktok.com')) {
+                try {
+                    const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(firstEpUrl)}`);
+                    const json = await res.json();
+                    if (json && json.data) {
+                        if (json.data.play) memoryCache[firstEpUrl] = json.data.play;
+                        return json.data.origin_cover || json.data.cover || fallbackPoster;
+                    }
+                } catch (e) {
+                    return fallbackPoster;
+                }
+            }
+
+            const capturedDataUrl = await captureMp4Frame(firstEpUrl);
+            if (capturedDataUrl) return capturedDataUrl;
+
+            return fallbackPoster;
+        }
+
+        function renderHeroBanner() {
+            const dramas = getDramas();
+            const heroContainer = document.getElementById('heroBannerContainer');
+            if (dramas.length === 0) {
+                heroContainer.innerHTML = '';
+                return;
+            }
+
+            // Ambil drama pertama sebagai unggulan di banner utama
+            const featured = dramas[0];
+            heroContainer.innerHTML = `
+                <div class="hero-banner" onclick="openPlayer(0)">
+                    <img src="${featured.poster}" alt="${featured.title}" onerror="this.src='${fallbackPoster}'">
+                    <div class="hero-gradient"></div>
+                    <div class="hero-content">
+                        <span class="hero-badge">🔥 POPULER</span>
+                        <h1 class="hero-title">${featured.title}</h1>
+                        <button class="hero-btn">▶ Tonton Sekarang</button>
+                    </div>
+                </div>
+            `;
         }
 
         function createCardHTML(drama, index) {
             return `
                 <div class="card" onclick="openPlayer(${index})">
                     <div class="poster-wrap">
-                        <span class="source-badge">${drama.source}</span>
-                        <img src="${drama.poster}" alt="${drama.title}" loading="lazy">
+                        <img src="${drama.poster}" alt="${drama.title}" loading="lazy" onerror="this.src='${fallbackPoster}'">
                         <span class="eps-badge">${drama.totalEps} Eps</span>
                     </div>
                     <div class="card-info">
@@ -546,6 +758,7 @@
         }
 
         function renderSections() {
+            renderHeroBanner();
             const dramas = getDramas();
             const keyword = document.getElementById('searchInput').value.toLowerCase();
             const latestGrid = document.getElementById('latestGrid');
@@ -555,14 +768,16 @@
             viralGrid.innerHTML = '';
 
             dramas.forEach((drama, index) => {
-                const matchPlatform = currentFilter === 'ALL' || drama.source === currentFilter;
+                const matchCategory = currentFilter === 'ALL' || drama.category === currentFilter;
                 const matchSearch = drama.title.toLowerCase().includes(keyword);
 
-                if (matchPlatform && matchSearch) {
+                if (matchCategory && matchSearch) {
                     if (drama.category === 'latest') {
                         latestGrid.innerHTML += createCardHTML(drama, index);
-                    } else {
+                    } else if (drama.category === 'viral') {
                         viralGrid.innerHTML += createCardHTML(drama, index);
+                    } else {
+                        latestGrid.innerHTML += createCardHTML(drama, index);
                     }
                 }
             });
@@ -575,37 +790,45 @@
                 <div class="admin-item-row">
                     <div>
                         <strong>${drama.title}</strong><br>
-                        <small style="color:var(--text-secondary);">${drama.source} • ${drama.episodes.length} Eps</small>
+                        <small style="color:var(--text-secondary);">${drama.episodes.length} Episode</small>
                     </div>
                     <button class="btn-del" onclick="deleteDrama(${index})">Hapus</button>
                 </div>
             `).join('');
         }
 
-        function saveDrama(e) {
+        async function saveDrama(e) {
             e.preventDefault();
+            const submitBtn = document.getElementById('btnSubmitDrama');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Mengambil poster & menyimpan...";
+
             const title = document.getElementById('adminTitle').value;
-            const source = document.getElementById('adminSource').value;
             const category = document.getElementById('adminCategory').value;
-            const poster = document.getElementById('adminPoster').value;
+            let poster = document.getElementById('adminPoster').value.trim();
             const rawEps = document.getElementById('adminEpisodes').value;
 
             const episodes = rawEps.split('\n').map(item => item.trim()).filter(item => item.length > 0);
-            const dramas = getDramas();
 
+            if (!poster && episodes.length > 0) {
+                poster = await autoGeneratePoster(episodes[0]);
+            }
+
+            const dramas = getDramas();
             const newDrama = {
                 id: Date.now(),
                 title,
-                source,
                 category,
                 totalEps: episodes.length,
-                poster,
+                poster: poster || fallbackPoster,
                 episodes
             };
 
             dramas.unshift(newDrama);
             localStorage.setItem('sekai_dramas', JSON.stringify(dramas));
 
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Simpan & Terbitkan";
             alert('Drama berhasil disimpan!');
             document.getElementById('dramaForm').reset();
             renderAdminList();
@@ -625,7 +848,7 @@
         function openPlayer(dramaIndex) {
             const dramas = getDramas();
             const drama = dramas[dramaIndex];
-            document.getElementById('modalSource').innerText = drama.source;
+            if (!drama) return;
             document.getElementById('modalTitle').innerText = drama.title;
 
             const epList = document.getElementById('epList');
@@ -642,30 +865,34 @@
         async function resolveVideoUrl(rawUrl) {
             const statusEl = document.getElementById('cacheStatus');
 
-            if (memoryCache[rawUrl]) {
-                statusEl.innerText = "Cache HIT (Memori Lokal) — Langsung Diputar";
-                return memoryCache[rawUrl];
+            const ytId = extractYouTubeId(rawUrl);
+            if (ytId) {
+                statusEl.innerText = "YouTube Embed Stream";
+                return { type: 'iframe', url: `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0` };
             }
 
             if (rawUrl.includes('tiktok.com')) {
-                statusEl.innerText = "Cache MISS — Mengambil direct stream TikTok...";
+                if (memoryCache[rawUrl]) {
+                    statusEl.innerText = "Cache HIT (Memori Lokal) — Langsung Diputar";
+                    return { type: 'video', url: memoryCache[rawUrl] };
+                }
+                statusEl.innerText = "Mengambil direct stream TikTok...";
                 try {
                     const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(rawUrl)}`);
                     const json = await res.json();
                     if (json && json.data && json.data.play) {
                         memoryCache[rawUrl] = json.data.play;
-                        statusEl.innerText = "Stream Berhasil Diekstrak (No Watermark)";
-                        return json.data.play;
+                        statusEl.innerText = "Stream TikTok Berhasil (No Watermark)";
+                        return { type: 'video', url: json.data.play };
                     }
                 } catch (err) {
                     statusEl.innerText = "Gagal mengambil stream TikTok";
-                    return rawUrl;
+                    return { type: 'video', url: rawUrl };
                 }
             }
 
-            memoryCache[rawUrl] = rawUrl;
-            statusEl.innerText = "Direct MP4 Stream";
-            return rawUrl;
+            statusEl.innerText = "Direct Video Stream";
+            return { type: 'video', url: rawUrl };
         }
 
         async function playEp(rawUrl, btnName) {
@@ -673,23 +900,35 @@
             if (btnName) btnName.classList.add('active');
 
             const video = document.getElementById('videoPlayer');
+            const iframe = document.getElementById('iframePlayer');
             const loading = document.getElementById('loadingText');
 
             video.pause();
             video.removeAttribute('src');
+            video.style.display = 'none';
+            iframe.src = '';
+            iframe.style.display = 'none';
             loading.style.display = 'block';
 
-            const playableUrl = await resolveVideoUrl(rawUrl);
-
+            const stream = await resolveVideoUrl(rawUrl);
             loading.style.display = 'none';
-            video.src = playableUrl;
-            video.play().catch(() => {});
+
+            if (stream.type === 'iframe') {
+                iframe.style.display = 'block';
+                iframe.src = stream.url;
+            } else {
+                video.style.display = 'block';
+                video.src = stream.url;
+                video.play().catch(() => {});
+            }
         }
 
         function closePlayer() {
             const video = document.getElementById('videoPlayer');
+            const iframe = document.getElementById('iframePlayer');
             video.pause();
             video.removeAttribute('src');
+            iframe.src = '';
             document.getElementById('playerModal').classList.remove('open');
         }
 
