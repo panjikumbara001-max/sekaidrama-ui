@@ -28,7 +28,6 @@
             overflow-x: hidden;
         }
 
-        /* Navbar */
         header {
             position: sticky;
             top: 0;
@@ -50,6 +49,7 @@
             font-size: 20px;
             font-weight: 800;
             letter-spacing: -0.5px;
+            cursor: pointer;
         }
 
         .brand-icon {
@@ -62,6 +62,15 @@
             font-size: 16px;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+            justify-content: flex-end;
+        }
+
         .search-box {
             display: flex;
             align-items: center;
@@ -70,7 +79,7 @@
             border-radius: 20px;
             padding: 6px 14px;
             width: 100%;
-            max-width: 280px;
+            max-width: 240px;
         }
 
         .search-box input {
@@ -83,7 +92,23 @@
             margin-left: 8px;
         }
 
-        /* Platform Filter Pills */
+        .btn-admin-toggle {
+            background: var(--bg-pill);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-admin-toggle:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
         .filter-bar {
             padding: 16px 24px 8px;
             display: flex;
@@ -104,11 +129,6 @@
             white-space: nowrap;
         }
 
-        .pill:hover {
-            color: #fff;
-            border-color: rgba(168, 85, 247, 0.5);
-        }
-
         .pill.active {
             background: linear-gradient(135deg, #9333ea, #6d28d9);
             color: #fff;
@@ -116,74 +136,6 @@
             box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
         }
 
-        /* Hero Banner */
-        .hero-container {
-            padding: 12px 24px;
-        }
-
-        .hero-banner {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            height: 280px;
-            background: linear-gradient(90deg, #13111c 35%, rgba(19, 17, 28, 0.2) 100%),
-                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80') center/cover;
-            display: flex;
-            align-items: center;
-            padding: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .hero-content {
-            max-width: 480px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(168, 85, 247, 0.2);
-            color: #d8b4fe;
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        .hero-title {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            line-height: 1.2;
-        }
-
-        .hero-desc {
-            font-size: 13px;
-            color: var(--text-secondary);
-            margin-bottom: 18px;
-            line-height: 1.5;
-        }
-
-        .btn-watch {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 10px 22px;
-            border-radius: 24px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background 0.2s;
-        }
-
-        .btn-watch:hover {
-            background: var(--accent-hover);
-        }
-
-        /* Catalog Sections */
         .section {
             padding: 18px 24px;
         }
@@ -192,9 +144,6 @@
             font-size: 18px;
             font-weight: 700;
             margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .drama-grid {
@@ -208,13 +157,12 @@
             border-radius: 12px;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
             border-color: rgba(168, 85, 247, 0.4);
         }
 
@@ -235,7 +183,6 @@
             top: 8px;
             left: 8px;
             background: rgba(13, 12, 17, 0.8);
-            backdrop-filter: blur(4px);
             font-size: 10px;
             font-weight: 700;
             padding: 3px 7px;
@@ -268,7 +215,76 @@
             overflow: hidden;
         }
 
-        /* Video Player Modal */
+        /* Panel Admin Tersembunyi (Modal/Section) */
+        .admin-panel {
+            display: none;
+            max-width: 600px;
+            margin: 20px auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .admin-panel.open {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-pill);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .btn-submit {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .admin-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-pill);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .btn-del {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        /* Modal Player */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -311,12 +327,22 @@
             width: 100%;
             display: flex;
             align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
         .video-container video {
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .loading-text {
+            position: absolute;
+            color: #d8b4fe;
+            font-size: 13px;
+            font-weight: 600;
+            display: none;
         }
 
         .player-sidebar {
@@ -373,32 +399,62 @@
 <body>
 
     <header>
-        <div class="brand">
+        <div class="brand" onclick="location.reload()">
             <div class="brand-icon">▶</div>
             <span>SekaiDrama</span>
         </div>
-        <div class="search-box">
-            <span>🔍</span>
-            <input type="text" id="searchInput" placeholder="Cari judul drama..." oninput="renderSections()">
+        <div class="header-actions">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari drama..." oninput="renderSections()">
+            </div>
+            <button class="btn-admin-toggle" onclick="toggleAdminPanel()">⚙️ Admin</button>
         </div>
     </header>
 
+    <!-- PANEL ADMIN (Bisa Dibuka/Tutup Lewat Tombol Admin di atas) -->
+    <div class="admin-panel" id="adminPanel">
+        <h3 style="font-size: 16px; margin-bottom: 12px;">⚙️ Tambah Drama Baru</h3>
+        <form id="dramaForm" onsubmit="saveDrama(event)">
+            <div class="form-group">
+                <label>Judul Drama</label>
+                <input type="text" id="adminTitle" required placeholder="Contoh: Pewaris Tersembunyi">
+            </div>
+            <div class="form-group">
+                <label>Platform Sumber</label>
+                <select id="adminSource">
+                    <option value="DramaBox">DramaBox</option>
+                    <option value="ReelShort">ReelShort</option>
+                    <option value="NetShort">NetShort</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="adminCategory">
+                    <option value="latest">Terbaru</option>
+                    <option value="viral">Drama Viral</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>URL Poster Gambar</label>
+                <input type="url" id="adminPoster" required placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="form-group">
+                <label>Link Episode TikTok (Enter ke bawah tiap episode)</label>
+                <textarea id="adminEpisodes" rows="3" required placeholder="https://vt.tiktok.com/...&#10;https://vt.tiktok.com/..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Simpan & Terbitkan</button>
+        </form>
+
+        <h4 style="font-size: 14px; margin: 16px 0 8px;">Daftar Drama Tersimpan:</h4>
+        <div id="adminList"></div>
+    </div>
+
     <div class="filter-bar">
-        <button class="pill active" onclick="setFilter('ALL', this)">Semua Platform</button>
+        <button class="pill active" onclick="setFilter('ALL', this)">Semua</button>
         <button class="pill" onclick="setFilter('DramaBox', this)">DramaBox</button>
         <button class="pill" onclick="setFilter('ReelShort', this)">ReelShort</button>
         <button class="pill" onclick="setFilter('NetShort', this)">NetShort</button>
-    </div>
-
-    <div class="hero-container">
-        <div class="hero-banner">
-            <div class="hero-content">
-                <span class="hero-badge">🔥 TERPOPULER HARI INI</span>
-                <h1 class="hero-title">Jatuh Cinta Lagi pada Bad Boy Inggris?</h1>
-                <p class="hero-desc">Kisah pertemuan tak terduga di London yang mengubah takdir dua dunia berbeda. Tersedia subtitle & sulih suara Bahasa Indonesia.</p>
-                <button class="btn-watch" onclick="openPlayer(0)">▶ Tonton Sekarang</button>
-            </div>
-        </div>
     </div>
 
     <section class="section">
@@ -415,126 +471,57 @@
     <div class="modal-overlay" id="playerModal">
         <div class="player-modal">
             <div class="video-container">
+                <span class="loading-text" id="loadingText">Memuat aliran video...</span>
                 <video id="videoPlayer" controls playsinline></video>
             </div>
             <div class="player-sidebar">
                 <div>
                     <div class="modal-header">
                         <div>
-                            <span class="hero-badge" id="modalSource">DramaBox</span>
-                            <h3 id="modalTitle" style="font-size: 18px; margin-top: 4px;">Judul Drama</h3>
+                            <span class="source-badge" id="modalSource" style="position:static; display:inline-block; margin-bottom:6px;">DramaBox</span>
+                            <h3 id="modalTitle" style="font-size: 18px; margin-top: 2px;">Judul Drama</h3>
                         </div>
                         <button class="close-btn" onclick="closePlayer()">✕</button>
                     </div>
                     <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Pilih Episode:</p>
                     <div class="ep-list" id="epList"></div>
                 </div>
-                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-                    Mode Simulasi Frontend — Siap dihubungkan ke endpoint Backend API Node.js.
+                <div id="cacheStatus" style="font-size: 11px; color: var(--text-secondary); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+                    Status Stream: Siap
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // Data katalog simulasi (Nantinya diganti dengan fetch('/api/foryou') dari backend)
-        const dramas = [
+        const defaultDramas = [
             {
                 id: 1,
                 title: "Jatuh Cinta Lagi pada Bad Boy Inggris?",
                 source: "DramaBox",
                 category: "latest",
-                totalEps: 50,
+                totalEps: 2,
                 poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
                 episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
-                ]
-            },
-            {
-                id: 2,
-                title: "Bangkit dari Neraka: Sang Pewaris",
-                source: "DramaBox",
-                category: "latest",
-                totalEps: 60,
-                poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
-                ]
-            },
-            {
-                id: 3,
-                title: "Panduan Menggoda Pria Mapan",
-                source: "ReelShort",
-                category: "latest",
-                totalEps: 45,
-                poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
-                ]
-            },
-            {
-                id: 4,
-                title: "Suamiku Ternyata Miliarder Rahasia",
-                source: "NetShort",
-                category: "latest",
-                totalEps: 72,
-                poster: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
-                ]
-            },
-            {
-                id: 5,
-                title: "[Sulih Suara] Kebangkitan Raja Naga",
-                source: "NetShort",
-                category: "viral",
-                totalEps: 80,
-                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-                ]
-            },
-            {
-                id: 6,
-                title: "[Sulih Suara] Jagal Tak Terkalahkan",
-                source: "ReelShort",
-                category: "viral",
-                totalEps: 55,
-                poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
-                ]
-            },
-            {
-                id: 7,
-                title: "Lika-Liku Sang Pewaris Tunggal",
-                source: "DramaBox",
-                category: "viral",
-                totalEps: 64,
-                poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
-                episodes: [
-                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
-                ]
-            },
-            {
-                id: 8,
-                title: "Kenapa Menangis Setelah Tahu Siapa Aku?",
-                source: "NetShort",
-                category: "viral",
-                totalEps: 48,
-                poster: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=400&q=80",
-                episodes: [
+                    "https://vt.tiktok.com/ZSs7h6KjY/",
                     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
                 ]
             }
         ];
 
+        function getDramas() {
+            const data = localStorage.getItem('sekai_dramas');
+            return data ? JSON.parse(data) : defaultDramas;
+        }
+
         let currentFilter = 'ALL';
+        const memoryCache = {};
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('open');
+            renderAdminList();
+        }
 
         function setFilter(platform, btnElement) {
             currentFilter = platform;
@@ -559,6 +546,7 @@
         }
 
         function renderSections() {
+            const dramas = getDramas();
             const keyword = document.getElementById('searchInput').value.toLowerCase();
             const latestGrid = document.getElementById('latestGrid');
             const viralGrid = document.getElementById('viralGrid');
@@ -580,7 +568,62 @@
             });
         }
 
+        function renderAdminList() {
+            const dramas = getDramas();
+            const listEl = document.getElementById('adminList');
+            listEl.innerHTML = dramas.map((drama, index) => `
+                <div class="admin-item-row">
+                    <div>
+                        <strong>${drama.title}</strong><br>
+                        <small style="color:var(--text-secondary);">${drama.source} • ${drama.episodes.length} Eps</small>
+                    </div>
+                    <button class="btn-del" onclick="deleteDrama(${index})">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        function saveDrama(e) {
+            e.preventDefault();
+            const title = document.getElementById('adminTitle').value;
+            const source = document.getElementById('adminSource').value;
+            const category = document.getElementById('adminCategory').value;
+            const poster = document.getElementById('adminPoster').value;
+            const rawEps = document.getElementById('adminEpisodes').value;
+
+            const episodes = rawEps.split('\n').map(item => item.trim()).filter(item => item.length > 0);
+            const dramas = getDramas();
+
+            const newDrama = {
+                id: Date.now(),
+                title,
+                source,
+                category,
+                totalEps: episodes.length,
+                poster,
+                episodes
+            };
+
+            dramas.unshift(newDrama);
+            localStorage.setItem('sekai_dramas', JSON.stringify(dramas));
+
+            alert('Drama berhasil disimpan!');
+            document.getElementById('dramaForm').reset();
+            renderAdminList();
+            renderSections();
+        }
+
+        function deleteDrama(index) {
+            if (confirm('Yakin ingin menghapus drama ini?')) {
+                const dramas = getDramas();
+                dramas.splice(index, 1);
+                localStorage.setItem('sekai_dramas', JSON.stringify(dramas));
+                renderAdminList();
+                renderSections();
+            }
+        }
+
         function openPlayer(dramaIndex) {
+            const dramas = getDramas();
             const drama = dramas[dramaIndex];
             document.getElementById('modalSource').innerText = drama.source;
             document.getElementById('modalTitle').innerText = drama.title;
@@ -596,23 +639,60 @@
             playEp(drama.episodes[0], epList.querySelector('.ep-btn'));
         }
 
-        function playEp(videoUrl, btnElement) {
+        async function resolveVideoUrl(rawUrl) {
+            const statusEl = document.getElementById('cacheStatus');
+
+            if (memoryCache[rawUrl]) {
+                statusEl.innerText = "Cache HIT (Memori Lokal) — Langsung Diputar";
+                return memoryCache[rawUrl];
+            }
+
+            if (rawUrl.includes('tiktok.com')) {
+                statusEl.innerText = "Cache MISS — Mengambil direct stream TikTok...";
+                try {
+                    const res = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(rawUrl)}`);
+                    const json = await res.json();
+                    if (json && json.data && json.data.play) {
+                        memoryCache[rawUrl] = json.data.play;
+                        statusEl.innerText = "Stream Berhasil Diekstrak (No Watermark)";
+                        return json.data.play;
+                    }
+                } catch (err) {
+                    statusEl.innerText = "Gagal mengambil stream TikTok";
+                    return rawUrl;
+                }
+            }
+
+            memoryCache[rawUrl] = rawUrl;
+            statusEl.innerText = "Direct MP4 Stream";
+            return rawUrl;
+        }
+
+        async function playEp(rawUrl, btnName) {
             document.querySelectorAll('.ep-btn').forEach(b => b.classList.remove('active'));
-            if (btnElement) btnElement.classList.add('active');
+            if (btnName) btnName.classList.add('active');
 
             const video = document.getElementById('videoPlayer');
-            video.src = videoUrl;
-            video.play();
+            const loading = document.getElementById('loadingText');
+
+            video.pause();
+            video.removeAttribute('src');
+            loading.style.display = 'block';
+
+            const playableUrl = await resolveVideoUrl(rawUrl);
+
+            loading.style.display = 'none';
+            video.src = playableUrl;
+            video.play().catch(() => {});
         }
 
         function closePlayer() {
             const video = document.getElementById('videoPlayer');
             video.pause();
-            video.src = '';
+            video.removeAttribute('src');
             document.getElementById('playerModal').classList.remove('open');
         }
 
-        // Render awal
         renderSections();
     </script>
 </body>
