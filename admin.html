@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SekaiDrama</title>
+    <style>
+        :root {
+            --bg-main: #0d0c11;
+            --bg-card: #181622;
+            --bg-pill: #232030;
+            --accent: #a855f7;
+            --accent-hover: #9333ea;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-pill);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .drama-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drama-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drama-info h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .drama-info p {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .btn-del {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-del:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Admin Dashboard SekaiDrama</h1>
+
+        <div class="form-card">
+            <h2 style="font-size: 16px; margin-bottom: 14px;">Tambah Drama Baru</h2>
+            <form id="dramaForm" onsubmit="saveDrama(event)">
+                <div class="form-group">
+                    <label>Judul Drama</label>
+                    <input type="text" id="title" required placeholder="Contoh: Pewaris Tersembunyi">
+                </div>
+                <div class="form-group">
+                    <label>Platform Sumber</label>
+                    <select id="source">
+                        <option value="DramaBox">DramaBox</option>
+                        <option value="ReelShort">ReelShort</option>
+                        <option value="NetShort">NetShort</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="category">
+                        <option value="latest">Terbaru</option>
+                        <option value="viral">Drama Viral</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Link Poster (URL Gambar)</label>
+                    <input type="url" id="poster" required placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Link Episode TikTok (Pisahkan dengan baris baru / Enter tiap episode)</label>
+                    <textarea id="episodes" rows="4" required placeholder="https://vt.tiktok.com/...&#10;https://vt.tiktok.com/..."></textarea>
+                </div>
+                <button type="submit" class="btn">Simpan & Terbitkan Drama</button>
+            </form>
+        </div>
+
+        <h2 style="font-size: 16px; margin-bottom: 12px;">Daftar Drama Tersimpan</h2>
+        <div class="drama-list" id="adminDramaList"></div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index.html" style="color: var(--accent); font-size: 13px; text-decoration: none;">← Kembali ke Halaman Utama Streaming</a>
+        </div>
+    </div>
+
+    <script>
+        // Data bawaan awal jika belum ada data di memori browser
+        const defaultDramas = [
+            {
+                id: 1,
+                title: "Jatuh Cinta Lagi pada Bad Boy Inggris?",
+                source: "DramaBox",
+                category: "latest",
+                totalEps: 2,
+                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://vt.tiktok.com/ZSs7h6KjY/",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                ]
+            }
+        ];
+
+        function getStoredDramas() {
+            const data = localStorage.getItem('sekai_dramas');
+            return data ? JSON.parse(data) : defaultDramas;
+        }
+
+        function renderAdminList() {
+            const dramas = getStoredDramas();
+            const listEl = document.getElementById('adminDramaList');
+            listEl.innerHTML = dramas.map((drama, index) => `
+                <div class="drama-item">
+                    <div class="drama-info">
+                        <h3>${drama.title}</h3>
+                        <p>${drama.source} • ${drama.episodes.length} Episode</p>
+                    </div>
+                    <button class="btn-del" onclick="deleteDrama(${index})">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        function saveDrama(e) {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const source = document.getElementById('source').value;
+            const category = document.getElementById('category').value;
+            const poster = document.getElementById('poster').value;
+            const rawEps = document.getElementById('episodes').value;
+
+            // Pisahkan link episode berdasarkan baris baru (Enter)
+            const episodes = rawEps.split('\n').map(e => e.trim()).filter(e => e.length > 0);
+
+            const dramas = getStoredDramas();
+            const newDrama = {
+                id: Date.now(),
+                title,
+                source,
+                category,
+                totalEps: episodes.length,
+                poster,
+                episodes
+            };
+
+            dramas.unshift.apply(dramas, [newDrama]);
+            localStorage.setItem('sekai_dramas', JSON.stringify(dramas));
+
+            alert('Drama berhasil disimpan!');
+            document.getElementById('dramaForm').reset();
+            renderAdminList();
+        }
+
+        function deleteDrama(index) {
+            if (confirm('Yakin ingin menghapus drama ini?')) {
+                const dramas = getStoredDramas();
+                dramas.splice(index, 1);
+                localStorage.setItem('sekai_dramas', JSON.stringify(dramas));
+                renderAdminList();
+            }
+        }
+
+        renderAdminList();
+    </script>
+</body>
+</html>
