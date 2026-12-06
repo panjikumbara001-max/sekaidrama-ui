@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SekaiDrama - Streaming Short Drama</title>
+    <style>
+        :root {
+            --bg-main: #0d0c11;
+            --bg-card: #181622;
+            --bg-pill: #232030;
+            --accent: #a855f7;
+            --accent-hover: #9333ea;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(13, 12, 17, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-pill);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 6px 14px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+
+        /* Platform Filter Pills */
+        .filter-bar {
+            padding: 16px 24px 8px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .pill {
+            background: var(--bg-pill);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .pill:hover {
+            color: #fff;
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
+        .pill.active {
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
+        }
+
+        /* Hero Banner */
+        .hero-container {
+            padding: 12px 24px;
+        }
+
+        .hero-banner {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 280px;
+            background: linear-gradient(90deg, #13111c 35%, rgba(19, 17, 28, 0.2) 100%),
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-content {
+            max-width: 480px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .hero-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .btn-watch {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-watch:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Catalog Sections */
+        .section {
+            padding: 18px 24px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drama-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .poster-wrap {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            background: #252236;
+        }
+
+        .poster-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .source-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(13, 12, 17, 0.8);
+            backdrop-filter: blur(4px);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 5px;
+            color: #e9d5ff;
+        }
+
+        .eps-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.75);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #cbd5e1;
+        }
+
+        .card-info {
+            padding: 10px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Video Player Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 50;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .player-modal {
+            background: #16141f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 780px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 680px) {
+            .player-modal {
+                grid-template-columns: 1fr;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+        }
+
+        .video-container {
+            background: #000;
+            aspect-ratio: 9 / 16;
+            max-height: 75vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .player-sidebar {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .close-btn {
+            background: var(--bg-pill);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .ep-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .ep-btn {
+            background: var(--bg-pill);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .ep-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">▶</div>
+            <span>SekaiDrama</span>
+        </div>
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Cari judul drama..." oninput="renderSections()">
+        </div>
+    </header>
+
+    <div class="filter-bar">
+        <button class="pill active" onclick="setFilter('ALL', this)">Semua Platform</button>
+        <button class="pill" onclick="setFilter('DramaBox', this)">DramaBox</button>
+        <button class="pill" onclick="setFilter('ReelShort', this)">ReelShort</button>
+        <button class="pill" onclick="setFilter('NetShort', this)">NetShort</button>
+    </div>
+
+    <div class="hero-container">
+        <div class="hero-banner">
+            <div class="hero-content">
+                <span class="hero-badge">🔥 TERPOPULER HARI INI</span>
+                <h1 class="hero-title">Jatuh Cinta Lagi pada Bad Boy Inggris?</h1>
+                <p class="hero-desc">Kisah pertemuan tak terduga di London yang mengubah takdir dua dunia berbeda. Tersedia subtitle & sulih suara Bahasa Indonesia.</p>
+                <button class="btn-watch" onclick="openPlayer(0)">▶ Tonton Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Terbaru</h2>
+        <div class="drama-grid" id="latestGrid"></div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Drama Viral</h2>
+        <div class="drama-grid" id="viralGrid"></div>
+    </section>
+
+    <!-- Modal Pemutar Video -->
+    <div class="modal-overlay" id="playerModal">
+        <div class="player-modal">
+            <div class="video-container">
+                <video id="videoPlayer" controls playsinline></video>
+            </div>
+            <div class="player-sidebar">
+                <div>
+                    <div class="modal-header">
+                        <div>
+                            <span class="hero-badge" id="modalSource">DramaBox</span>
+                            <h3 id="modalTitle" style="font-size: 18px; margin-top: 4px;">Judul Drama</h3>
+                        </div>
+                        <button class="close-btn" onclick="closePlayer()">✕</button>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">Pilih Episode:</p>
+                    <div class="ep-list" id="epList"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+                    Mode Simulasi Frontend — Siap dihubungkan ke endpoint Backend API Node.js.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data katalog simulasi (Nantinya diganti dengan fetch('/api/foryou') dari backend)
+        const dramas = [
+            {
+                id: 1,
+                title: "Jatuh Cinta Lagi pada Bad Boy Inggris?",
+                source: "DramaBox",
+                category: "latest",
+                totalEps: 50,
+                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+                ]
+            },
+            {
+                id: 2,
+                title: "Bangkit dari Neraka: Sang Pewaris",
+                source: "DramaBox",
+                category: "latest",
+                totalEps: 60,
+                poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+                ]
+            },
+            {
+                id: 3,
+                title: "Panduan Menggoda Pria Mapan",
+                source: "ReelShort",
+                category: "latest",
+                totalEps: 45,
+                poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+                ]
+            },
+            {
+                id: 4,
+                title: "Suamiku Ternyata Miliarder Rahasia",
+                source: "NetShort",
+                category: "latest",
+                totalEps: 72,
+                poster: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+                ]
+            },
+            {
+                id: 5,
+                title: "[Sulih Suara] Kebangkitan Raja Naga",
+                source: "NetShort",
+                category: "viral",
+                totalEps: 80,
+                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                ]
+            },
+            {
+                id: 6,
+                title: "[Sulih Suara] Jagal Tak Terkalahkan",
+                source: "ReelShort",
+                category: "viral",
+                totalEps: 55,
+                poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
+                ]
+            },
+            {
+                id: 7,
+                title: "Lika-Liku Sang Pewaris Tunggal",
+                source: "DramaBox",
+                category: "viral",
+                totalEps: 64,
+                poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+                ]
+            },
+            {
+                id: 8,
+                title: "Kenapa Menangis Setelah Tahu Siapa Aku?",
+                source: "NetShort",
+                category: "viral",
+                totalEps: 48,
+                poster: "https://images.unsplash.com/photo-1514539079130-25950c84af65?auto=format&fit=crop&w=400&q=80",
+                episodes: [
+                    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                ]
+            }
+        ];
+
+        let currentFilter = 'ALL';
+
+        function setFilter(platform, btnElement) {
+            currentFilter = platform;
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderSections();
+        }
+
+        function createCardHTML(drama, index) {
+            return `
+                <div class="card" onclick="openPlayer(${index})">
+                    <div class="poster-wrap">
+                        <span class="source-badge">${drama.source}</span>
+                        <img src="${drama.poster}" alt="${drama.title}" loading="lazy">
+                        <span class="eps-badge">${drama.totalEps} Eps</span>
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title">${drama.title}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSections() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const latestGrid = document.getElementById('latestGrid');
+            const viralGrid = document.getElementById('viralGrid');
+
+            latestGrid.innerHTML = '';
+            viralGrid.innerHTML = '';
+
+            dramas.forEach((drama, index) => {
+                const matchPlatform = currentFilter === 'ALL' || drama.source === currentFilter;
+                const matchSearch = drama.title.toLowerCase().includes(keyword);
+
+                if (matchPlatform && matchSearch) {
+                    if (drama.category === 'latest') {
+                        latestGrid.innerHTML += createCardHTML(drama, index);
+                    } else {
+                        viralGrid.innerHTML += createCardHTML(drama, index);
+                    }
+                }
+            });
+        }
+
+        function openPlayer(dramaIndex) {
+            const drama = dramas[dramaIndex];
+            document.getElementById('modalSource').innerText = drama.source;
+            document.getElementById('modalTitle').innerText = drama.title;
+
+            const epList = document.getElementById('epList');
+            epList.innerHTML = drama.episodes.map((url, idx) => `
+                <button class="ep-btn ${idx === 0 ? 'active' : ''}" onclick="playEp('${url}', this)">
+                    Eps ${idx + 1}
+                </button>
+            `).join('');
+
+            document.getElementById('playerModal').classList.add('open');
+            playEp(drama.episodes[0], epList.querySelector('.ep-btn'));
+        }
+
+        function playEp(videoUrl, btnElement) {
+            document.querySelectorAll('.ep-btn').forEach(b => b.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            const video = document.getElementById('videoPlayer');
+            video.src = videoUrl;
+            video.play();
+        }
+
+        function closePlayer() {
+            const video = document.getElementById('videoPlayer');
+            video.pause();
+            video.src = '';
+            document.getElementById('playerModal').classList.remove('open');
+        }
+
+        // Render awal
+        renderSections();
+    </script>
+</body>
+</html>
